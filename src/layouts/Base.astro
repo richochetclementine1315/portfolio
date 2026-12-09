@@ -16,7 +16,11 @@ const { title, description } = Astro.props;
     <!-- SEO slot: canonical, Open Graph, JSON-LD, analytics go here later -->
     <slot name="head" />
   </head>
-  <body><div id="bar"></div><slot /></body>
+  <body>
+    <div id="bar"></div>
+    <span class="site-cursor" aria-hidden="true"></span>
+    <slot />
+  </body>
 </html>
 <script>
   const bar = document.getElementById('bar')!;
@@ -25,4 +29,21 @@ const { title, description } = Astro.props;
     bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100 + '%';
   };
   addEventListener('scroll', tick, { passive: true }); tick();
+
+  const cursor = document.querySelector<HTMLElement>('.site-cursor');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (cursor && finePointer.matches && !reducedMotion.matches) {
+    document.body.classList.add('has-custom-cursor');
+    addEventListener('pointermove', (event) => {
+      cursor.style.setProperty('--cursor-x', `${event.clientX}px`);
+      cursor.style.setProperty('--cursor-y', `${event.clientY}px`);
+      cursor.classList.add('is-visible');
+    }, { passive: true });
+    addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+    addEventListener('pointerover', (event) => {
+      cursor.classList.toggle('is-hovering', Boolean((event.target as Element).closest('a, button, summary, [role="button"]')));
+    });
+  }
 </script>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import DitherVeil from '../components/DitherVeil';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const building = all.filter((p) => p.data.status === 'building');
 const projects = all.filter((p) => p.data.status !== 'building');
@@ -38,6 +39,34 @@ const loop = [...site.marquee, ...site.marquee];
     <div class="marquee" aria-hidden="true">
       <div class="track">{loop.map((t) => <span>{t} <b>✦</b></span>)}</div>
     </div>
+
+    <section class="wrap dither-section" aria-labelledby="dither-title">
+      <p class="mono label">/ interactive study</p>
+      <h2 id="dither-title">A little <em>texture.</em></h2>
+      <div class="dither-frame">
+        <DitherVeil
+          client:visible
+          src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
+          pattern="floyd"
+          pixelSize={2}
+          inkColor="#120f17"
+          paperColor="#f4f1ea"
+          revealRadius={200}
+          softness={0.6}
+          linger={1}
+          fit="contain"
+          rimColor="#a78bfa"
+          palette="duotone"
+          levels={2}
+          contrast={1.15}
+          brightness={0}
+          rim={0}
+          reverse={false}
+          wander={false}
+          clickBurst
+        />
+      </div>
+    </section>
 
     <section class="wrap split" id="about">
       <p class="mono label">/ a quick read</p>

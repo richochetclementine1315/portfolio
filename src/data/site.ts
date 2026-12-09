@@ -21,7 +21,7 @@ export const site = {
   skills: [
     ['Languages', 'Go · Java · C++ · Python · JavaScript (ES6+) · TypeScript · SQL'],
     ['Web & backend', 'Fiber · Gin · FastAPI · Flask · Node/Express · gRPC · REST · GraphQL · WebSocket · JWT/OAuth2 · React'],
-    ['Data & cloud', 'PostgreSQL · MySQL · MongoDB · Redis · NATS JetStream · AWS (EC2, RDS) · Docker · Nginx · GitHub Actions · Vercel'],
+    ['Data & cloud', 'PostgreSQL · Prometheus K6 · Grafana · MySQL · MongoDB · Redis · NATS JetStream · AWS (EC2, RDS) · Docker · Nginx · GitHub Actions · Vercel'],
     ['AI / ML', 'LLM APIs (Groq, Gemini, OpenAI, Anthropic, Ollama) · TensorFlow · XGBoost · DVC · MLflow'],
   ],
   highlight: 'Top 18 of 103 teams · Smart India Hackathon 2024 (internal round)',
