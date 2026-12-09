@@ -56,7 +56,7 @@ h3{font-size:2rem}
 .links{flex-direction:row;text-align:left}.cols{grid-template-columns:1fr}.cols article{border-right:0;border-bottom:var(--line)}.stats{gap:1.5rem}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}html{scroll-behavior:auto}}
 /* ---- v2: matte palette, hover system, yellow hero ---- */
-:root{--y:#F2C318;--g:#3F6B4A;--o:#D9652B;--k:#1B1B1B; --m: #B96F65; --z: #E88B2A}
+:root{--y:#F2C318;--e: #B5D334;--g:#3F6B4A;--o:#D9652B;--k:#1B1B1B; --m: #B96F65; --z: #E88B2A}
 .mark{font:600 .95rem var(--sans);letter-spacing:-.01em}
 .hv{--hb:var(--g);--hf:var(--paper);transition:background .15s,color .15s}
 .hv:nth-child(3n+2){--hb:var(--z);--hf:var(--paper)}
@@ -68,7 +68,7 @@ h3{font-size:2rem}
 .nav nav a,.foot a,.pill{padding:.2rem .5rem}.foot span a{margin-left:.4rem}
 .links a{padding:.15rem .5rem}
 .row:hover .links a:hover{outline:2px solid var(--hf)}
-.hero{background:var(--y);border-bottom:var(--line);padding-top:0}
+.hero{background:var(--e);border-bottom:var(--line);padding-top:0}
 .hero-in{display:grid;grid-template-columns:1fr 300px;gap:3rem;align-items:end;padding:4.5rem 1.5rem 4rem}
 .hero .mono{color:var(--k)}
 .hero h1{margin-top:1rem}
