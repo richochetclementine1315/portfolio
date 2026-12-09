@@ -1,0 +1,53 @@
+{
+  "$ref": "#/definitions/experience",
+  "definitions": {
+    "experience": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "org": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "Internship",
+            "Open source",
+            "Program"
+          ]
+        },
+        "period": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string",
+          "default": "Remote"
+        },
+        "order": {
+          "type": "number",
+          "default": 99
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "org",
+        "kind",
+        "period",
+        "points"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

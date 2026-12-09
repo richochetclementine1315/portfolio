@@ -1,0 +1,27 @@
+---
+const { p, i } = Astro.props;
+const d = p.data;
+---
+<li class="row hv">
+  <span class="idx mono">{String(i + 1).padStart(2, '0')}<small>{d.status === 'building' ? 'In progress' : d.year}</small></span>
+  <div class="main">
+    <p class="mono kicker">{d.kicker}</p>
+    <h3>{d.title}</h3>
+    <p class="body">{d.summary}</p>
+    <ul class="tags">{d.stack.map((s) => <li>{s}</li>)}</ul>
+    {d.parts && (
+      <details class="parts">
+        <summary class="mono">{d.parts.length}-part build plan</summary>
+        <ol>{d.parts.map((t) => <li>{t}</li>)}</ol>
+      </details>
+    )}
+  </div>
+  <div class="links mono">
+    {d.live && <a href={d.live}>Live ↗</a>}
+    {d.repo && <a href={d.repo}>Code ↗</a>}
+    {d.pypi && <a href={d.pypi}>PyPi ↗</a>}
+    {d.docs && <a href={d.docs}>Documentation ↗</a>}
+
+
+  </div>
+</li>

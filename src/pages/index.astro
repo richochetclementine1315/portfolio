@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const building = all.filter((p) => p.data.status === 'building');
+const projects = all.filter((p) => p.data.status !== 'building');
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+import ProjectRow from '../components/ProjectRow.astro';
+const pad = (n: number) => String(n).padStart(2, '0');
+const loop = [...site.marquee, ...site.marquee];
+---
+<Base title={`${site.name} — ${site.role}`} description={site.intro}>
+  <header class="nav">
+    <a href="#top" class="mark">{site.name}</a>
+    <nav>
+      <a class="hv" href="#building">Building</a><a class="hv" href="#work">Work</a><a class="hv" href="#experience">Experience</a><a class="hv" href="#stack">Stack</a>
+      <a class="hv" href="/Resume.pdf">Resume</a><a class="hv" href="#contact">Contact</a>
+    </nav>
+    <a class="pill hv" href={`mailto:${site.email}`}>Open to internships</a>
+  </header>
+
+  <main id="top">
+    <section class="hero"><div class="wrap hero-in">
+      <div>
+        <p class="mono">{site.role} / {site.location}</p>
+        <h1>{site.headline[0]}<br /><em>{site.headline[1]}</em></h1>
+        <p class="lede">{site.intro}</p>
+        <div class="cta"><a class="btn" href="#building">Currently building ↓</a><a class="btn ghost" href="#work">Selected work</a></div>
+      </div>
+      <a class="resume" href="/Resume.pdf" download="Mrinmoy_Matilal_Resume.pdf">
+        <span class="mono">Resume / PDF</span>
+        <strong>Download my resume</strong>
+        <span class="mono go">Download ↓</span>
+      </a>
+    </div></section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="track">{loop.map((t) => <span>{t} <b>✦</b></span>)}</div>
+    </div>
+
+    <section class="wrap split" id="about">
+      <p class="mono label">/ a quick read</p>
+      <div>
+        <h2>The unglamorous part is <em>where I spend my time.</em></h2>
+        {site.about.map((p) => <p class="body">{p}</p>)}
+        <dl class="stats">{site.stats.map(([n, l]) => <div><dt>{n}</dt><dd>{l}</dd></div>)}</dl>
+      </div>
+    </section>
+
+    <section class="wrap" id="building">
+      <p class="mono label">/ currently working on</p>
+      <h2>In the <em>workshop.</em></h2>
+      <ol class="rows">{building.map((p, i) => <ProjectRow p={p} i={i} />)}</ol>
+    </section>
+
+    <section class="wrap" id="work">
+      <p class="mono label">/ selected work</p>
+      <h2>Things I've <em>shipped.</em></h2>
+      <ol class="rows">{projects.map((p, i) => <ProjectRow p={p} i={i} />)}</ol>
+    </section>
+
+    <section class="wrap" id="experience">
+      <p class="mono label">/ experience & open source</p>
+      <h2>Where I've <em>contributed.</em></h2>
+      <ol class="rows">
+        {experience.map((x) => (
+          <li class="row hv">
+            <span class="idx mono">{x.data.period}<small>{x.data.kind}</small></span>
+            <div class="main">
+              <h3>{x.data.org}</h3>
+              <p class="mono kicker">{x.data.role} · {x.data.location}</p>
+              <ul class="pts">{x.data.points.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="wrap" id="focus">
+      <p class="mono label">/ focus</p>
+      <h2>Useful, by <em>design.</em></h2>
+      <div class="cols">{site.focus.map(([t, d], i) => <article class="hv"><span class="mono">{pad(i + 1)}</span><h3>{t}</h3><p class="body">{d}</p></article>)}</div>
+    </section>
+
+    <section class="wrap" id="stack">
+      <p class="mono label">/ technical skills</p>
+      <h2>Working <em>toolkit.</em></h2>
+      <p class="mono note">{site.highlight}</p>
+      <dl class="skills">{site.skills.map(([k, v]) => <div class="hv"><dt class="mono">{k}</dt><dd>{v}</dd></div>)}</dl>
+    </section>
+
+    <section class="wrap contact" id="contact">
+      <p class="mono label">/ start a conversation</p>
+      <a class="big" href={`mailto:${site.email}`}>Let's build something <em>that holds.</em></a>
+    </section>
+  </main>
+
+  <footer class="wrap foot mono">
+    <span>© {new Date().getFullYear()} {site.name}</span>
+    <span><a class="hv" href="/Resume.pdf">Resume</a> <a class="hv" href={site.github}>GitHub</a>{site.linkedin && <a class="hv" href={site.linkedin}>LinkedIn</a>} <a class="hv" href={`mailto:${site.email}`}>Email</a></span>
+  </footer>
+</Base>
