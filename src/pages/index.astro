@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
+import Dither from '../components/Dither';
 import DitherVeil from '../components/DitherVeil';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const building = all.filter((p) => p.data.status === 'building');
@@ -40,6 +41,33 @@ const loop = [...site.marquee, ...site.marquee];
       <div class="track">{loop.map((t) => <span>{t} <b>✦</b></span>)}</div>
     </div>
 
+    <div class="paper-background">
+      <Dither
+        client:visible
+        className="paper-dither"
+        waveColor="#e96b14"
+        backgroundColor="#ffffff"
+        ditherMode="bayer"
+        colorNum={4}
+        pixelSize={2}
+        waveSpeed={0.05}
+        waveFrequency={3}
+        waveAmplitude={0.3}
+        mouseEffect="erase"
+        mouseRadius={0.3}
+        palette={[]}
+        scale={1}
+        contrast={1}
+        brightness={0}
+        mouseStrength={1}
+        trail={0.5}
+        enableMouseInteraction
+        clickRipple
+        intro
+        disableAnimation={false}
+        dpr={1}
+      />
+      <div class="paper-content">
     <section class="wrap dither-section" aria-labelledby="dither-title">
       <p class="mono label">/ interactive study</p>
       <h2 id="dither-title">A little <em>texture.</em></h2>
@@ -123,6 +151,8 @@ const loop = [...site.marquee, ...site.marquee];
       <p class="mono label">/ start a conversation</p>
       <a class="big" href={`mailto:${site.email}`}>Let's build something <em>that holds.</em></a>
     </section>
+      </div>
+    </div>
   </main>
 
   <footer class="wrap foot mono">
